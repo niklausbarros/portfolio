@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinicius Barros Nogueira — Marketing, Produto &amp; IA Aplicada</title>
+  <meta name="description" content="Portfólio profissional de Vinicius Barros Nogueira. Marketing, Estratégia de Produto, Inteligência Artificial Aplicada e Economia Criativa." />
+
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (UI/Body), JetBrains Mono (Metadados) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            silverBg: '#F1F2F5',
+            silverSurface: '#E8EAEF',
+            graphite: '#14151A',
+            graphiteMuted: '#4B4F5C',
+            chromeBorder: '#D2D6DF',
+          },
+          boxShadow: {
+            metal: '0 2px 10px -2px rgba(20, 21, 26, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
+            metalHover: '0 20px 36px -14px rgba(20, 21, 26, 0.12), 0 4px 12px -4px rgba(100, 116, 139, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animação sutil de brilho holográfico prata */
+    @keyframes holoShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Textura editorial holográfica cinza-prata para o Hero */
+    .hero-holo-bg {
+      background-color: #EEF0F4;
+      background-image:
+        radial-gradient(at 12% 18%, rgba(255, 255, 255, 0.95) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(212, 220, 238, 0.72) 0px, transparent 50%),
+        radial-gradient(at 72% 85%, rgba(226, 222, 240, 0.58) 0px, transparent 52%),
+        radial-gradient(at 22% 88%, rgba(206, 218, 232, 0.55) 0px, transparent 50%),
+        linear-gradient(125deg, #F3F4F7 0%, #E7E9F0 35%, #ECEAF4 65%, #E5E9F0 100%);
+      background-size: 160% 160%;
+      animation: holoShift 18s ease infinite;
+      position: relative;
+    }
+
+    /* Malha metálica sutil sobreposta ao Hero */
+    .hero-holo-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    }
+
+    /* Superfície vidro/foil metálico */
+    .foil-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 245, 248, 0.82) 55%, rgba(235, 238, 244, 0.86) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 208, 220, 0.85);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    /* Reflexo holográfico (sheen) discreto no hover dos cards */
+    .foil-card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.55) 38%,
+        rgba(218, 224, 245, 0.42) 48%,
+        rgba(232, 225, 245, 0.35) 56%,
+        transparent 75%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .foil-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(156, 163, 184, 0.95);
+    }
+
+    .foil-card:hover::after {
+      transform: translateX(120%);
+    }
+
+    /* Badge holográfico prata */
+    .holo-badge {
+      background: linear-gradient(110deg, #FFFFFF 0%, #ECEEF4 35%, #E7E6F4 65%, #E4EBF2 100%);
+      background-size: 200% 200%;
+      animation: holoShift 9s ease infinite;
+      border: 1px solid rgba(196, 202, 216, 0.9);
+    }
+
+    /* Borda cromada de destaque */
+    .holo-cta-card {
+      background:
+        radial-gradient(at 10% 10%, rgba(255, 255, 255, 0.95) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(216, 222, 242, 0.7) 0px, transparent 55%),
+        linear-gradient(135deg, #F8F9FB 0%, #ECEEF3 50%, #E7E8F2 100%);
+      border: 1px solid rgba(196, 202, 216, 0.95);
+    }
+
+    /* Animação de entrada suave */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-silverBg text-graphite antialiased selection:bg-graphite selection:text-white overflow-x-hidden">
+
+  <!-- 1. NAVBAR FIXA (Glassmorphism Prata) -->
+  <header class="sticky top-0 z-50 w-full bg-silverBg/80 backdrop-blur-xl border-b border-chromeBorder/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Assinatura -->
+      <a href="#sobre" class="font-display font-extrabold text-sm sm:text-base tracking-[0.14em] text-graphite flex items-center gap-2.5 shrink-0">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-graphite via-zinc-700 to-slate-500 text-white flex items-center justify-center font-mono text-[11px] font-semibold shadow-sm">
+          VB
+        </span>
+        <span>VINICIUS BARROS</span>
+      </a>
+
+      <!-- Links de âncora (Desktop) -->
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-1">
+        <a href="#sobre" class="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-graphiteMuted hover:text-graphite rounded-lg hover:bg-white/60 transition-colors">Sobre</a>
+        <a href="#projetos" class="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-graphiteMuted hover:text-graphite rounded-lg hover:bg-white/60 transition-colors">Projetos</a>
+        <a href="#experiencia" class="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-graphiteMuted hover:text-graphite rounded-lg hover:bg-white/60 transition-colors">Experiência</a>
+        <a href="#formacao" class="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-graphiteMuted hover:text-graphite rounded-lg hover:bg-white/60 transition-colors">Formação</a>
+        <a href="#contato" class="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-graphiteMuted hover:text-graphite rounded-lg hover:bg-white/60 transition-colors">Contato</a>
+      </nav>
+
+      <!-- Ações: Botão LinkedIn + Menu Mobile -->
+      <div class="flex items-center gap-2">
+        <a href="https://www.linkedin.com/in/vinicius-barros-nogueira-b21921163" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-graphite text-white text-xs font-semibold tracking-wide hover:bg-zinc-800 transition-all shadow-sm">
+          <span>LinkedIn</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"
+                class="md:hidden p-2 rounded-xl bg-white/70 border border-chromeBorder text-graphite hover:bg-white transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-chromeBorder/80 bg-silverBg/95 backdrop-blur-xl px-5 py-4 space-y-1">
+      <a href="#sobre" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-white/70">Sobre</a>
+      <a href="#projetos" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-white/70">Projetos</a>
+      <a href="#experiencia" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-white/70">Experiência</a>
+      <a href="#formacao" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-white/70">Formação</a>
+      <a href="#contato" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-white/70">Contato</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO / CABEÇALHO HOLOGRÁFICO -->
+    <section id="sobre" class="hero-holo-bg border-b border-chromeBorder">
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="max-w-4xl">
+          <!-- Badge Superior Holográfico -->
+          <div class="holo-badge inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full shadow-metal mb-7">
+            <span class="w-2 h-2 rounded-full bg-slate-600 animate-pulse"></span>
+            <span class="font-mono text-[11px] sm:text-xs font-medium tracking-tight text-graphite">
+              Google Student Ambassador • Certified AI &amp; Marketing
+            </span>
+          </div>
+
+          <!-- Título Principal -->
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[4rem] font-extrabold tracking-tight text-graphite leading-[1.06] mb-5">
+            Vinicius Barros Nogueira
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.12em] text-graphiteMuted mb-8">
+            Marketing, Estratégia de Produto &amp; IA Aplicada • São Paulo, SP
+          </p>
+
+          <!-- Bio Mesclada do LinkedIn em Cartão Foil -->
+          <div class="foil-card rounded-2xl p-6 sm:p-8 shadow-metal mb-9">
+            <p class="text-sm sm:text-base lg:text-[1.06rem] text-graphiteMuted leading-relaxed">
+              Atuo no <strong class="font-semibold text-graphite">Marketing focado em marcas de alto impacto</strong>, aplicando o rigor e a organização estrutural adquiridos no mercado financeiro (<strong class="font-semibold text-graphite">Itaú, Santander</strong>). Transito entre a frieza dos dados, <strong class="font-semibold text-graphite">IA aplicada</strong> e a inovação de produtos. Paralelo ao mundo corporativo, minha vivência com arte e música traz a sensibilidade necessária para criar experiências que realmente conectam pessoas.
+            </p>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#projetos"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-graphite text-white text-sm font-semibold hover:bg-zinc-800 transition-all shadow-metal">
+              <span>Explorar Projetos</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/vinicius-barros-nogueira-b21921163" target="_blank" rel="noopener noreferrer"
+               class="holo-badge inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-graphite text-sm font-semibold hover:border-slate-400 transition-all shadow-metal">
+              <span>Conectar no LinkedIn</span>
+              <svg class="w-4 h-4 text-graphiteMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEÇÃO PROJETOS EM DESTAQUE -->
+    <section id="projetos" class="py-20 sm:py-28 border-b border-chromeBorder/70">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Cabeçalho da Seção -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.16em] text-graphiteMuted">
+              01 // Portfólio Selecionado
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-graphite mt-2">
+              Projetos em Destaque
+            </h2>
+          </div>
+          <p id="project-counter" class="font-mono text-xs text-graphiteMuted">
+            7 projetos exibidos
+          </p>
+        </div>
+
+        <!-- Filtros Interativos -->
+        <div id="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria" class="flex flex-wrap gap-2 mb-10">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Grid de Cards de Projeto -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEÇÃO TRAJETÓRIA PROFISSIONAL (Timeline Vertical) -->
+    <section id="experiencia" class="py-20 sm:py-28 bg-silverSurface/55 border-b border-chromeBorder/70">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-12">
+          <span class="font-mono text-xs uppercase tracking-[0.16em] text-graphiteMuted">
+            02 // Experiência Corporativa
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-graphite mt-2">
+            Trajetória Profissional
+          </h2>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative border-l border-chromeBorder ml-3 sm:ml-4 space-y-8">
+          <!-- Item 1: Santander -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-graphite ring-4 ring-silverBg"></span>
+            <div class="foil-card rounded-2xl p-6 sm:p-7 shadow-metal hover:shadow-metalHover">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-graphite">Santander Brasil</h3>
+                  <p class="text-sm font-semibold text-slate-700">Growth Marketing</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-white/80 border border-chromeBorder text-graphiteMuted self-start sm:self-auto">
+                  jun 2024 – jun 2026 • São Paulo, SP
+                </span>
+              </div>
+              <p class="text-sm text-graphiteMuted leading-relaxed">
+                Atuação estratégica na squad de Growth monitorando o ciclo de vida de produtos digitais, dashboards de retenção e churn, análise de funil de vendas, testes de produto e estudo de impacto e inclusão financeira para 19MM de clientes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Itaú Unibanco -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-silverBg"></span>
+            <div class="foil-card rounded-2xl p-6 sm:p-7 shadow-metal hover:shadow-metalHover">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-graphite">Itaú Unibanco</h3>
+                  <p class="text-sm font-semibold text-slate-700">Digital Payments Marketing</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-white/80 border border-chromeBorder text-graphiteMuted self-start sm:self-auto">
+                  jun 2023 – jun 2024 • São Paulo, SP
+                </span>
+              </div>
+              <p class="text-sm text-graphiteMuted leading-relaxed">
+                Gestão e prospecção de parcerias estratégicas B2B no ecossistema de pagamentos (Zoop, Clearsale, PayPal, Wake), atuando na interface técnico-comercial e na estruturação de acordos comerciais.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: The HEINEKEN Company -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-silverBg"></span>
+            <div class="foil-card rounded-2xl p-6 sm:p-7 shadow-metal hover:shadow-metalHover">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-graphite">The HEINEKEN Company</h3>
+                  <p class="text-sm font-semibold text-slate-700">Logistic Assistant</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-white/80 border border-chromeBorder text-graphiteMuted self-start sm:self-auto">
+                  abr 2019 – jun 2020 • Itu, SP
+                </span>
+              </div>
+              <p class="text-sm text-graphiteMuted leading-relaxed">
+                Atuação na operação de armazém e logística de transporte utilizando sistemas SAP e análise de dados, projetos de melhoria contínua (Kaizen), ferramentas Lean e relatórios de produtividade e KPIs de estoque.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4: Tribunal de Justiça de São Paulo -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full bg-slate-300 ring-4 ring-silverBg"></span>
+            <div class="foil-card rounded-2xl p-6 sm:p-7 shadow-metal hover:shadow-metalHover">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-graphite">Tribunal de Justiça de São Paulo</h3>
+                  <p class="text-sm font-semibold text-slate-700">Estagiário de Ensino Médio</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-white/80 border border-chromeBorder text-graphiteMuted self-start sm:self-auto">
+                  jan 2015 – dez 2017 • Itu, SP
+                </span>
+              </div>
+              <p class="text-sm text-graphiteMuted leading-relaxed">
+                Atendimento ao público, procedimentos notariais e gestão de processos judiciais no sistema TJSP, com foco em organização documental, implementação de 5S e pesquisa de petições.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SEÇÃO FORMAÇÃO ACADÊMICA & COMPETÊNCIAS -->
+    <section id="formacao" class="py-20 sm:py-28 border-b border-chromeBorder/70">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Bloco 1: Formação Acadêmica -->
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-[0.16em] text-graphiteMuted">
+            03 // Base Acadêmica
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-graphite mt-2">
+            Formação Acadêmica
+          </h2>
+        </div>
+
+        <div class="foil-card rounded-2xl p-6 sm:p-9 shadow-metal">
+          <div class="flex items-center justify-between mb-7">
+            <h3 class="font-display text-xl font-bold text-graphite">Titulações &amp; Especializações</h3>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-graphiteMuted px-2.5 py-1 rounded-md bg-white/75 border border-chromeBorder">
+              5 formações
+            </span>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Destaque no topo: MBA -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 rounded-xl bg-white/75 border border-chromeBorder/90">
+              <div>
+                <span class="holo-badge inline-block font-mono text-[10px] uppercase tracking-wider font-semibold text-graphite px-2 py-0.5 rounded-md mb-1.5">
+                  Em destaque • Pós-Graduação
+                </span>
+                <p class="text-sm sm:text-base font-bold text-graphite">
+                  Pós-Graduação — MBA em Empreendedorismo, Inovação e Negócios Digitais
+                </p>
+                <p class="text-xs sm:text-sm text-graphiteMuted">Trevisan Escola de Negócios</p>
+              </div>
+              <span class="font-mono text-xs text-graphiteMuted shrink-0">jan/2027 – dez/2027</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-5 border-b border-chromeBorder/70">
+              <div>
+                <p class="text-sm font-bold text-graphite">Bacharelado em Ciências Contábeis</p>
+                <p class="text-xs text-graphiteMuted">Trevisan Escola de Negócios</p>
+              </div>
+              <span class="font-mono text-xs text-graphiteMuted">jan/2024 – dez/2026</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-5 border-b border-chromeBorder/70">
+              <div>
+                <p class="text-sm font-bold text-graphite">Especialização em Product Analytics</p>
+                <p class="text-xs text-graphiteMuted">Tera</p>
+              </div>
+              <span class="font-mono text-xs text-graphiteMuted">jun/2025 – nov/2025</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-5 border-b border-chromeBorder/70">
+              <div>
+                <p class="text-sm font-bold text-graphite">Técnico em Meio Ambiente</p>
+                <p class="text-xs text-graphiteMuted">ETEC — Escola Técnica Estadual de São Paulo</p>
+              </div>
+              <span class="font-mono text-xs text-graphiteMuted">fev/2019 – ago/2021</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div>
+                <p class="text-sm font-bold text-graphite">Técnico em Administração de Empresas</p>
+                <p class="text-xs text-graphiteMuted">Senai São Paulo</p>
+              </div>
+              <span class="font-mono text-xs text-graphiteMuted">2019 – 2020</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Separador amplo e arejado entre Formação Acadêmica e Competências -->
+        <div class="mt-16 pt-16 border-t border-chromeBorder/80">
+          <div class="mb-10">
+            <span class="font-mono text-xs uppercase tracking-[0.16em] text-graphiteMuted">
+              04 // Habilidades &amp; Credenciais
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-graphite mt-2">
+              Competências, Idiomas &amp; Certificações
+            </h2>
+          </div>
+
+          <!-- Bento Grid com gap confortável -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Card Bento 1: Competências & Idiomas (5 colunas) -->
+            <div class="lg:col-span-5 foil-card rounded-2xl p-6 sm:p-8 shadow-metal flex flex-col justify-between gap-8">
+              <div>
+                <h3 class="font-display text-xl font-bold text-graphite mb-5">Competências</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="holo-badge px-3 py-1.5 rounded-lg text-xs font-semibold text-graphite">Estratégia de Marketing</span>
+                  <span class="holo-badge px-3 py-1.5 rounded-lg text-xs font-semibold text-graphite">Storytelling Digital</span>
+                  <span class="holo-badge px-3 py-1.5 rounded-lg text-xs font-semibold text-graphite">AIOps</span>
+                  <span class="holo-badge px-3 py-1.5 rounded-lg text-xs font-semibold text-graphite">Product Analytics</span>
+                  <span class="holo-badge px-3 py-1.5 rounded-lg text-xs font-semibold text-graphite">Dados &amp; Automação</span>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-chromeBorder/70 space-y-3">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-graphiteMuted mb-3">Idiomas</p>
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-semibold text-graphite">Português</span>
+                  <span class="font-mono text-xs text-graphiteMuted">Nativo</span>
+                </div>
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-semibold text-graphite">Espanhol</span>
+                  <span class="font-mono text-xs text-graphiteMuted">Nativo / Bilíngue</span>
+                </div>
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-semibold text-graphite">Inglês</span>
+                  <span class="font-mono text-xs text-graphiteMuted">Working Proficiency</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Bento 2: Certificações (7 colunas) -->
+            <div class="lg:col-span-7 foil-card rounded-2xl p-6 sm:p-8 shadow-metal">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display text-xl font-bold text-graphite">Certificações</h3>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-graphiteMuted px-2.5 py-1 rounded-md bg-white/75 border border-chromeBorder">
+                  6 credenciais
+                </span>
+              </div>
+              <ul class="space-y-3.5 text-sm text-graphiteMuted">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-graphite shrink-0"></span>
+                  <span class="font-semibold text-graphite">Google Student Ambassador — Certified AI</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                  <span>Gestão de Projetos — Trained</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                  <span>Fundamentos do Marketing Digital</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                  <span>Negócios Digitais, E-commerce e Aspectos Jurídicos</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                  <span>Faça perguntas para tomar decisões baseadas em dados</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                  <span>Como investir em você</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SEÇÃO CONTATO -->
+    <section id="contato" class="py-20 sm:py-28">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="holo-cta-card rounded-3xl p-8 sm:p-12 text-center shadow-metal">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-graphiteMuted">
+            05 // Contato
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite mt-3 mb-4">
+            Vamos construir algo relevante juntos?
+          </h2>
+          <p class="text-sm sm:text-base text-graphiteMuted max-w-xl mx-auto leading-relaxed mb-8">
+            Aberto para conversas sobre <strong class="text-graphite font-semibold">Marketing, Estratégia de Produto, IA Aplicada e Economia Criativa</strong>. Copie meu e-mail ou conecte-se diretamente nas redes.
+          </p>
+
+          <!-- Botões de Contato -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 mb-6">
+            <button id="copy-email-btn" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-graphite text-white text-sm font-semibold hover:bg-zinc-800 transition-all shadow-metal cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-label">Copiar e-mail</span>
+            </button>
+
+            <a href="mailto:niklausbarros@gmail.com"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/80 border border-chromeBorder text-sm font-mono text-graphite hover:bg-white transition-all">
+              niklausbarros@gmail.com
+            </a>
+
+            <a href="tel:+5511967182954"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/80 border border-chromeBorder text-sm font-mono text-graphite hover:bg-white transition-all">
+              +55 (11) 96718-2954
+            </a>
+          </div>
+
+          <!-- Links Sociais -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="https://www.linkedin.com/in/vinicius-barros-nogueira-b21921163" target="_blank" rel="noopener noreferrer"
+               class="holo-badge inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-graphite hover:border-slate-400 transition-all">
+              <span>LinkedIn</span>
+              <svg class="w-3.5 h-3.5 text-graphiteMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="https://instagram.com/niklausbarros" target="_blank" rel="noopener noreferrer"
+               class="holo-badge inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-graphite hover:border-slate-400 transition-all">
+              <span>Instagram @niklausbarros</span>
+              <svg class="w-3.5 h-3.5 text-graphiteMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Minimalista -->
+  <footer class="border-t border-chromeBorder/80 bg-silverBg">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-graphiteMuted">
+      <p>Vinicius Barros Nogueira • São Paulo, SP</p>
+      <p>&copy; 2026</p>
+    </div>
+  </footer>
+
+  <!-- Toast de confirmação (sem alert) -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-graphite text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-300 flex items-center gap-2">
+    <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>E-mail copiado!</span>
+  </div>
+
+  <!-- Scripts de Interatividade -->
+  <script>
+    const projects = [
+      {
+        title: "Mesa Viva — Experiência Gastronômica Colaborativa",
+        categories: ["Produto & IA"],
+        displayCategory: "Produto & IA",
+        summary: "Projeto independente (MVP funcional) para resolver a saída em grupo de ponta a ponta, unindo descoberta semântica por intenção com GPS, comanda colaborativa sincronizada ao vivo via Firebase e CRM presencial orientado à margem. Arquitetura híbrida separando IA generativa (busca e harmonização) de código determinístico (cálculo financeiro e travas de alergênicos).",
+        tags: ["MVP", "Firebase", "IA Híbrida", "Product Strategy"],
+        icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>`
+      },
+      {
+        title: "Faixa 1 — Copiloto de IA para Música Independente",
+        categories: ["Economia Criativa", "Produto & IA"],
+        displayCategory: "Economia Criativa • Produto & IA",
+        summary: "Plataforma web com IA criada para destravar editais culturais públicos (PNAB/CultSP) e estruturar lançamentos de artistas independentes em uma interface modular de \"Tracklist\". Desenvolvida com Business Model Canvas, estrutura financeira enxuta e MVP funcional.",
+        tags: ["Vibecoding", "Gemini API", "Economia Criativa"],
+        icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>`
+      },
+      {
+        title: "Escolha Certa — Framework de Decisão com IA",
+        categories: ["Produto & IA"],
+        displayCategory: "Produto & IA",
+        summary: "Aplicação desenvolvida com foco em produtividade estratégica que cruza contexto de negócio, matriz SWOT e critérios analíticos via IA generativa. Estruturada para apoiar decisões de lançamento, priorização de roadmap e clareza executiva.",
+        tags: ["AI Studio", "Estratégia", "AIOps"],
+        icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`
+      },
+      {
+        title: "Algoritmos do Spotify & Retenção de Fãs",
+        categories: ["Pesquisa & Negócios", "Economia Criativa"],
+        displayCategory: "Pesquisa & Negócios",
+        summary: "Artigo técnico-científico desenvolvido na Trevisan Escola de Negócios investigando a eficácia das playlists algorítmicas do Spotify. Analisa os fatores que convertem consumo passivo em base de fãs sustentável para artistas independentes no Brasil.",
+        tags: ["Marketing Musical", "Dados", "Pesquisa"],
+        icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>`
+      },
+      {
+        title: "Impactos da Norma IFRS 16 no Ibovespa",
+        categories: ["Pesquisa & Negócios"],
+        displayCategory: "Pesquisa & Negócios",
+        summary: "Estudo analítico contábil-financeiro sobre demonstrações financeiras de 39 empresas da B3, avaliando os efeitos da norma IFRS 16 / CPC 06 (R2) sobre EBITDA, endividamento e indicadores de rentabilidade (ROA/ROE).",
+        tags: ["Contabilidade", "Finanças", "B3"],
+        icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`
+      },
+      {
+        title: "Diagnóstico Organizacional — GlobalTech Solutions",
+        categories: ["Pesquisa & Negócios"],
+        displayCategory: "Pesquisa & Negócios",
+        summary: "Consultoria sociológica corporativa aplicada à gestão e diversidade, conectando globalização e gestão de mudanças a planos de ação mensuráveis para ambientes multinacionais.",
+        tags: ["Estratégia", "Cultura", "ESG"],
+        icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`
+      },
+      {
+        title: "Roteiros de Cultura Pop & Economia Política",
+        categories: ["Economia Criativa"],
+        displayCategory: "Economia Criativa",
+        summary: "Série de roteiros audiovisuais curtos traduzindo teoria econômica, mais-valia e dinâmicas de poder através do universo de Jogos Vorazes com decupagem visual e ritmo editorial.",
+        tags: ["Storytelling", "Audiovisual", "Economia"],
+        icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`
+      }
+    ];
+
+    const filterOptions = [
+      "Todos",
+      "Produto & IA",
+      "Economia Criativa",
+      "Pesquisa & Negócios"
+    ];
+
+    let activeFilter = "Todos";
+
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      bar.innerHTML = "";
+
+      filterOptions.forEach((cat) => {
+        const isActive = cat === activeFilter;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.textContent = cat;
+        btn.className = isActive
+          ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-graphite text-white shadow-metal transition-all cursor-pointer"
+          : "px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/75 text-graphiteMuted border border-chromeBorder hover:text-graphite hover:bg-white transition-all cursor-pointer";
+
+        btn.addEventListener("click", () => {
+          activeFilter = cat;
+          renderFilters();
+          renderProjects();
+        });
+
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const counter = document.getElementById("project-counter");
+      const filtered = activeFilter === "Todos"
+        ? projects
+        : projects.filter((p) => p.categories.includes(activeFilter));
+
+      counter.textContent = filtered.length === 1
+        ? "1 projeto exibido"
+        : `${filtered.length} projetos exibidos`;
+
+      grid.innerHTML = "";
+
+      filtered.forEach((project, idx) => {
+        const card = document.createElement("article");
+        card.className = "foil-card animate-fade-up rounded-2xl p-6 shadow-metal hover:shadow-metalHover flex flex-col";
+        card.style.animationDelay = `${idx * 45}ms`;
+
+        const tagsHtml = project.tags
+          .map((t) => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/85 border border-chromeBorder/90 text-graphiteMuted">${t}</span>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-white/90 border border-chromeBorder flex items-center justify-center text-graphite shadow-sm shrink-0">
+              ${project.icon}
+            </div>
+            <span class="holo-badge font-mono text-[10px] uppercase tracking-wider font-semibold text-graphite px-2.5 py-1 rounded-lg text-right">
+              ${project.displayCategory}
+            </span>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-graphite leading-snug mb-3">
+            ${project.title}
+          </h3>
+
+          <p class="text-sm text-graphiteMuted leading-relaxed mb-6 flex-1">
+            ${project.summary}
+          </p>
+
+          <div class="pt-4 border-t border-chromeBorder/70 flex flex-wrap gap-1.5">
+            ${tagsHtml}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function setupCopyEmail() {
+      const btn = document.getElementById("copy-email-btn");
+      const label = document.getElementById("copy-label");
+      const toast = document.getElementById("toast");
+      const email = "niklausbarros@gmail.com";
+      let timer;
+
+      btn.addEventListener("click", () => {
+        try {
+          const temp = document.createElement("textarea");
+          temp.value = email;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+
+          label.textContent = "Copiado!";
+          toast.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            label.textContent = "Copiar e-mail";
+            toast.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+          }, 2400);
+        } catch (err) {
+          label.textContent = email;
+        }
+      });
+    }
+
+    function setupMobileMenu() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const links = document.querySelectorAll(".mobile-nav-link");
+
+      btn.addEventListener("click", () => {
+        const isHidden = menu.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderFilters();
+      renderProjects();
+      setupCopyEmail();
+      setupMobileMenu();
+    });
+  </script>
+</body>
+</html>
